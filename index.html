@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20260814">
+<link rel="stylesheet" href="style.css?v=20260815">
 </head>
 <body>
 
@@ -304,7 +304,7 @@
       </div>
 
       <section class="doc-section">
-        <h2><span class="sec-num">أولاً</span> بيانات الوصول والكفيل</h2>
+        <h2><span class="sec-num">أولاً</span> بيانات العقد وصاحب العمل</h2>
         <div class="grid-2">
           <div class="field"><label for="f2_origin">جهة القدوم</label>
             <input type="text" id="f2_origin" placeholder="مثال: مانيلا"></div>
@@ -312,7 +312,7 @@
           <div class="field"><label for="f2_mediationNo">رقم عقد التوسط</label>
             <input type="text" id="f2_mediationNo"></div>
 
-          <div class="field full"><label for="f2_sponsorName">اسم الكفيل</label>
+          <div class="field full"><label for="f2_sponsorName">اسم صاحب العمل</label>
             <input type="text" id="f2_sponsorName"></div>
 
           <div class="field"><label for="f2_sponsorId">رقم السجل المدني / الإقامة</label>
@@ -368,8 +368,24 @@
         </div>
 
         <p class="static-text" style="margin-top:10px;">
-          قد استلمت العاملة المنزلية الموضح بياناتها أعلاه، حسب اليوم والساعة والتاريخ الموضحة أدناه، وبهذا يُعتبر مكتب / شركة <strong>السرحان للاستقدام</strong> خاليًا من المسؤولية منذ استلام المستلم للعاملة.
+          قد استلمت العاملة الموضحة بياناتها أعلاه استلامًا فعليًا من مكتب <strong>السرحان للاستقدام</strong>، في الوقت والمكان أدناه، وأن الملاحظات القائمة وقت التسليم - إن وُجدت - مدوّنة بهذا المحضر، ولا يُعد التوقيع تنازلًا عن أي حق أو ضمان مقرر نظامًا أو تعاقدًا.
         </p>
+
+        <h3 class="sub-title">موقع التسليم</h3>
+        <div class="grid-2">
+          <div class="field"><label for="f2_deliveryMethod">أ- طريقة التسليم</label>
+            <select id="f2_deliveryMethod">
+              <option value="تسليم العاملة بالمطار">تسليم العاملة بالمطار</option>
+              <option value="إرسال بالنقل الجماعي">إرسال بالنقل الجماعي</option>
+              <option value="تسليم بالإيواء">تسليم بالإيواء</option>
+              <option value="تسليم بالمكتب الرئيسي">تسليم بالمكتب الرئيسي</option>
+              <option value="توصيل للعنوان المرسل من صاحب العمل">توصيل للعنوان المرسل من صاحب العمل</option>
+            </select>
+          </div>
+          <div class="field"><label for="f2_deliveryCity">ب- مدينة الاستلام</label>
+            <input type="text" id="f2_deliveryCity" placeholder="مثال: جدة"></div>
+        </div>
+
         <div class="grid-3">
           <div class="field"><label for="f2_day">اليوم</label>
             <select id="f2_day">
@@ -433,10 +449,23 @@
         <div class="sig-block">
           <span class="party-badge badge-receiver">المُستلم</span>
           <h3 class="sub-title">المستلم</h3>
-          <div class="field"><label for="f2_r_name">الاسم</label><input type="text" id="f2_r_name"></div>
-          <div class="field"><label for="f2_r_phone">رقم الهاتف / الجوال</label><input type="tel" id="f2_r_phone" class="num10" data-kind="phone" maxlength="10" inputmode="numeric" autocomplete="off" placeholder="05xxxxxxxx"></div>
-          <div class="field"><label for="f2_r_addr">العنوان</label><input type="text" id="f2_r_addr"></div>
-          <div class="field"><label for="f2_r_sig">التوقيع</label><input type="text" id="f2_r_sig" class="sig-line"></div>
+          <div class="mini-grid">
+            <div class="field"><label for="f2_r_name">الاسم</label><input type="text" id="f2_r_name"></div>
+            <div class="field"><label for="f2_r_id">رقم الهوية / الإقامة</label>
+              <input type="text" id="f2_r_id" class="num10" data-kind="id" maxlength="10" inputmode="numeric" autocomplete="off" placeholder="١٠ أرقام"></div>
+          </div>
+          <div class="mini-grid">
+            <div class="field"><label for="f2_r_phone">رقم الجوال</label><input type="tel" id="f2_r_phone" class="num10" data-kind="phone" maxlength="10" inputmode="numeric" autocomplete="off" placeholder="05xxxxxxxx"></div>
+            <div class="field"><label for="f2_r_addr">العنوان</label><input type="text" id="f2_r_addr"></div>
+          </div>
+          <div class="field"><label for="f2_r_agencyNo">رقم الوكالة أو التفويض من صاحب العمل (عند اللزوم)</label>
+            <input type="text" id="f2_r_agencyNo"></div>
+          <div class="mini-grid">
+            <div class="field"><label for="f2_r_date">تاريخ الاستلام</label>
+              <input type="date" id="f2_r_date" class="date-input" data-print-target="f2_r_date_print" data-default-today>
+              <span class="print-only" id="f2_r_date_print"></span></div>
+            <div class="field"><label for="f2_r_sig">التوقيع</label><input type="text" id="f2_r_sig" class="sig-line"></div>
+          </div>
         </div>
       </section>
 
@@ -488,6 +517,6 @@
 
 <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
 
-<script src="app.js?v=20260814"></script>
+<script src="app.js?v=20260815"></script>
 </body>
 </html>
